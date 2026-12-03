@@ -1,8 +1,8 @@
 # 第 1 周 · 阶段 0：开发环境搭建操作清单
 
 > 配套总路线：`java-backend-learning-plan.md`
-> 本周预算：10 小时，拆成 5 次，每次约 2 小时
-> 完成标准：本文末尾 14 项验收全部打勾，才能进入第 2 周（Java 基础）
+> 本周预算：必做 6 小时（Session 1 / 2 / 5，每次约 2 小时）；数据库环境（原 Session 3 / 4，4 小时）延后到第 5 周末或第 6 周前
+> 完成标准：本文末尾验收清单中的"本周必做"全部打勾，即可进入第 2 周（Java 基础）；数据库相关项在第 6 周开始前补齐
 
 ---
 
@@ -14,11 +14,11 @@
 | JDK | 已装 JDK 8（Temurin 1.8.0_492） | `JAVA_HOME` 指向 JDK 8，必须切换到 21，但**不要卸载 8** |
 | Git | 已装 2.46.2 | 直接可用 |
 | Maven | 未安装 | 本文安装 3.9.x |
-| Docker | 未安装 | 见 Session 3 的路线 A / B |
+| Docker | 未安装 | 见 Session 3（已延后）的路线 A / B |
 | IntelliJ IDEA | 未安装 | 本文安装免费社区版 |
-| DBeaver / Postman | 未安装 | Session 4 安装 |
+| DBeaver / Postman | 未安装 | Session 4（已延后）安装 |
 | winget | 不可用 | 全部采用官网安装包，不依赖命令行包管理器 |
-| 虚拟化 | 未验证 | Session 3 第一步检查，Docker 必须开启 |
+| 虚拟化 | 未验证 | Session 3（已延后）第一步检查，Docker 必须开启 |
 
 **重要前提**：Spring Boot 3 最低要求 JDK 17，你现有的 JDK 8 无法用于后续所有代码。本周的核心任务之一就是把默认 JDK 切到 21。
 
@@ -26,7 +26,7 @@
 
 ## 怎么用这份文档
 
-1. **按 Session 顺序做**。每个 Session 末尾有"验证"，全部通过再进入下一个。
+1. **本周按 Session 1 → 2 → 5 的顺序做**。Session 3 / 4（Docker、MySQL、Redis、客户端）已延后，第 5 周末或第 6 周前再做。每个 Session 末尾有"验证"，全部通过再进入下一个。
 2. **每个命令都在指定终端执行**。本文标了 `PowerShell`、`Git Bash`、`Ubuntu (WSL)`，不要混用。
 3. **环境变量修改后必须新开终端**，旧窗口不会生效。
 4. **超过 40 分钟卡住就跳过**：先把问题记到 `notes/week-01-environment.md`，继续能做的部分，周末集中排查或来问我。
@@ -38,11 +38,11 @@
 | --- | --- | --- | --- |
 | Session 1 | 第 1 天晚 | JDK 21 + IntelliJ IDEA | 2h |
 | Session 2 | 第 2 天晚 | Maven + Git 仓库 | 2h |
-| Session 3 | 第 3 天晚 | Docker + MySQL | 2h |
-| Session 4 | 第 4 天晚 | Redis + DBeaver + Postman/Apifox | 2h |
-| Session 5 | 第 5 天（周末） | Hello Java + 提交 + 环境笔记 | 2h |
+| Session 5 | 第 3 天晚 | Hello Java + 提交 + 环境笔记 | 2h |
+| ~~Session 3~~ | 延后 | ~~Docker + MySQL~~ → 第 5 周末 / 第 6 周前 | 2h |
+| ~~Session 4~~ | 延后 | ~~Redis + DBeaver + Postman/Apifox~~ → 第 5 周末 / 第 6 周前 | 2h |
 
-> 如果 Session 3 需要升级系统或重启，把 Session 3 拆到两个晚上，Session 4/5 顺延，周总量仍是 10 小时。
+> 为什么延后：前 4 周的 Java 基础完全用不到数据库，第一次真正使用 MySQL 是第 6 周（JDBC）。Win10 21H2 装 Docker 需要先升级 22H2 或走 WSL2，单独留出整块时间成功率更高。本周做完 Session 1 / 2 / 5（6 小时）即可进入第 2 周，余下 4 小时记在延后账上。
 
 ---
 
@@ -80,7 +80,7 @@ code /d/study/java/notes/week-01-environment.md   # 没装 VS Code 就先跳过�
 | 1 | Eclipse Temurin JDK | 21（LTS） | https://adoptium.net/temurin/releases/?version=21 | `.msi`（x64） |
 | 2 | IntelliJ IDEA Community | 最新版 | https://www.jetbrains.com/idea/download/ | `.exe`（Windows） |
 | 3 | Apache Maven | 3.9.x | https://maven.apache.org/download.cgi | `-bin.zip` |
-| 4 | Docker Desktop（路线 A） | 最新版 | https://www.docker.com/products/docker-desktop/ | `.exe` |
+| 4 | Docker Desktop（路线 A，延后下载） | 最新版 | https://www.docker.com/products/docker-desktop/ | `.exe` |
 | 5 | DBeaver Community | 最新版 | https://dbeaver.io/download/ | `.exe` |
 | 6 | Postman 或 Apifox | 最新版 | https://www.postman.com/downloads/ 或 https://apifox.com/ | `.exe` |
 
@@ -106,6 +106,7 @@ code /d/study/java/notes/week-01-environment.md   # 没装 VS Code 就先跳过�
 记下结果：
 
 - 如果 **Machine** 有值（很可能是 JDK 8 的路径），后面改 Machine 级的 `JAVA_HOME`，需要管理员权限。
+- C:\Program Files\Eclipse Adoptium\jdk-8.0.492.9-hotspot
 - 如果只有 **User** 有值，改用户级即可。
 
 再执行，看看 PATH 里有哪些 Java 相关条目：
@@ -114,6 +115,11 @@ code /d/study/java/notes/week-01-environment.md   # 没装 VS Code 就先跳过�
 [Environment]::GetEnvironmentVariable("Path","Machine") -split ';' | Select-String -Pattern 'jdk|java'
 [Environment]::GetEnvironmentVariable("Path","User")    -split ';' | Select-String -Pattern 'jdk|java'
 ```
+- C:\Program Files\Eclipse Adoptium\jdk-8.0.492.9-hotspot\bin
+- C:\Program Files\Eclipse Adoptium\jdk-8.0.492.9-hotspot\bin
+- C:\Program Files\Eclipse Adoptium\jdk-8.0.492.9-hotspot\jre\bin
+
+
 
 **要记住两种常见情况**：
 
@@ -368,7 +374,7 @@ Thumbs.db
 
 - `hello-java/`：第 1 周 Hello World 工程
 - `notes/`：每周学习笔记与环境记录
-- `docker-compose.yml`：本地 MySQL / Redis 环境（第 1 周添加）
+- `docker-compose.yml`：本地 MySQL / Redis 环境（第 5 周末 / 第 6 周前添加）
 - `shop-backend/`：电商后台后端服务（第 10 周创建）
 - `shop-admin/`：管理端前端（后期）
 
@@ -397,7 +403,10 @@ git commit -m "chore: init learning repo skeleton"
 
 ---
 
-## Session 3（2h）：Docker + MySQL
+## Session 3（2h）：Docker + MySQL —— ⏸ 本周跳过，延后执行
+
+> **第 5 周末或第 6 周前再做**，本周先按 Session 1 → 2 → 5 走完，不必打开本节。
+> 延后原因：前 4 周用不到数据库；Docker 在 Win10 21H2 上需要升级系统或走 WSL2，值得单独留时间。
 
 ### 3.1 先检查虚拟化和 WSL2（15 分钟）
 
@@ -611,7 +620,10 @@ docker exec -it shop-redis redis-cli get hello
 
 ---
 
-## Session 4（2h）：Redis 进阶验证 + 数据库客户端 + 接口工具
+## Session 4（2h）：Redis 进阶验证 + 数据库客户端 + 接口工具 —— ⏸ 本周跳过，延后执行
+
+> **第 5 周末或第 6 周前再做**。
+> Postman/Apifox 不依赖 Docker，确实可以提前安装，但第 10 周才真正用得上，和本节一起延后即可。
 
 ### 4.1 Redis 基本操作练习（20 分钟）
 
@@ -789,8 +801,8 @@ JAVA_HOME: C:\Program Files\Eclipse Adoptium\jdk-21.0.x-hotspot
 ```bash
 cd /d/study/java/java-backend-journey
 git status
-git add .gitignore README.md docker-compose.yml hello-java notes
-git commit -m "feat: add hello-java, docker compose for mysql/redis"
+git add .gitignore README.md hello-java notes
+git commit -m "feat: add hello-java and week-01 notes"
 git log --oneline
 ```
 
@@ -822,10 +834,10 @@ HTTPS 地址首次推送需要输入账号和 token（GitHub 不再支持密码�
 | Maven | 3.9.x | D:\software\apache-maven-3.9.x |
 | Maven 本地仓库 | - | D:\maven-repo |
 | IDEA | 2025.x | - |
-| Docker | x.x.x | Docker Desktop / WSL Ubuntu |
-| MySQL | 8.4.x | 容器 shop-mysql，127.0.0.1:3306 |
-| Redis | 7.4.x | 容器 shop-redis，127.0.0.1:6379 |
-| DBeaver | x.x.x | - |
+| Docker | （延后） | 第 5 周末 / 第 6 周前补齐 |
+| MySQL | （延后） | 第 5 周末 / 第 6 周前补齐 |
+| Redis | （延后） | 第 5 周末 / 第 6 周前补齐 |
+| DBeaver | （延后） | 第 5 周末 / 第 6 周前补齐 |
 
 ## 环境变量
 
@@ -842,6 +854,8 @@ HTTPS 地址首次推送需要输入账号和 token（GitHub 不再支持密码�
 | Redis | 无 | 无（仅本机） | - |
 
 ## 常用命令
+
+> 以下 Docker 命令在补齐数据库环境（第 5 周末 / 第 6 周前）后使用。
 
 ```bash
 # 启动 / 停止本地依赖
@@ -879,22 +893,27 @@ git commit -m "docs: mark stage 0 complete"
 
 ---
 
-## 本周验收清单（全部打勾才算完成）
+## 本周验收清单
+
+### 本周必做（全部打勾即可进入第 2 周）
 
 - [ ] `java -version` 和 `javac -version` 都是 21.x
 - [ ] `where.exe java` 第一行是 JDK 21
 - [ ] `mvn -v` 显示 Maven 3.9.x 且 Java 21
 - [ ] `mvn help:system` 成功，本地仓库在 `D:\maven-repo`
 - [ ] IDEA 能打开 `hello-java`，SDK 为 21
+- [ ] `hello-java` 在命令行和 IDEA 中都能运行
+- [ ] Git 仓库 ≥ 4 个 commit，工作区干净（`git status` 无未提交内容）
+- [ ] `notes/week-01-environment.md` 完成，README 进度已更新
+
+### 延后验收（第 5 周末或第 6 周前完成，进入第 6 周时必须全部打勾）
+
 - [ ] `docker version` 有 Client + Server
 - [ ] `docker compose ps` 中 mysql / redis 都在运行
 - [ ] MySQL 业务账号 `shop` 能连接 `shop_dev`
 - [ ] DBeaver 执行 `SELECT VERSION()` 返回 8.4.x
 - [ ] Redis `ping` 返回 `PONG`，`set/get` 正常
 - [ ] Postman/Apifox 环境 `local` 已建好
-- [ ] `hello-java` 在命令行和 IDEA 中都能运行
-- [ ] Git 仓库 ≥ 4 个 commit，工作区干净（`git status` 无未提交内容）
-- [ ] `notes/week-01-environment.md` 完成，README 进度已更新
 
 ---
 
@@ -904,7 +923,6 @@ git commit -m "docs: mark stage 0 complete"
 java-backend-journey/
 ├── .gitignore
 ├── README.md
-├── docker-compose.yml
 ├── hello-java/
 │   ├── pom.xml
 │   └── src/main/java/com/learn/App.java
@@ -912,7 +930,7 @@ java-backend-journey/
     └── week-01-environment.md
 ```
 
-外加本地运行中的两个容器：`shop-mysql`、`shop-redis`。
+延后补齐时（第 5 周末 / 第 6 周前）将新增 `docker-compose.yml`，以及本地运行中的两个容器：`shop-mysql`、`shop-redis`。
 
 ---
 
@@ -938,7 +956,7 @@ java-backend-journey/
 ## 安全与习惯提醒
 
 1. **密码只用于本地**：`root_dev_pwd` / `shop_dev_pwd` 不要出现在任何真实环境或公开代码里。
-2. **端口只绑本机**：compose 里已写成 `127.0.0.1:3306:3306`，不要改成 `0.0.0.0`。
+2. **端口只绑本机**：延后创建的 compose 里已写成 `127.0.0.1:3306:3306`，不要改成 `0.0.0.0`。
 3. **密钥不进仓库**：以后接真实配置时用 `.env` + 环境变量，`.env` 已在 `.gitignore` 中。
 4. **不关闭杀毒/防火墙**：Docker 弹窗询问网络权限时按需放行，不要全局关闭。
 5. **每天至少一次 commit**：环境搭好后的学习也保持这个习惯，代码和笔记都要有痕迹。
@@ -950,6 +968,7 @@ java-backend-journey/
 
 - 内容：Java 语法速通 + 面向对象 + 集合框架
 - 产出：命令行版"商品库存管理"的第一版（内存存储）
-- 开工前只需要：本周 14 项验收全绿，`git status` 干净
+- 开工前只需要：本周必做验收全绿，`git status` 干净
+- 待办：第 5 周末或第 6 周前补 Session 3 / 4（Docker + MySQL + Redis + DBeaver + Postman/Apifox）
 
 > 完成本周后告诉我，我会按你实际踩到的坑调整第 2 周的清单。

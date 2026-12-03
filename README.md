@@ -7,7 +7,7 @@
 
 - `hello-java/`：第 1 周 Hello World 工程
 - `notes/`：每周学习笔记与环境记录
-- `docker-compose.yml`：本地 MySQL / Redis 环境（第 1 周添加）
+- `docker-compose.yml`：本地 MySQL / Redis 环境（第 5 周末 / 第 6 周前添加）
 - `shop-backend/`：电商后台后端服务（第 10 周创建）
 - `shop-admin/`：管理端前端（后期）
 
